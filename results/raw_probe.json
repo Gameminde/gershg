@@ -1,0 +1,266 @@
+[
+  {
+    "name": "key_redeem CLEAN",
+    "status": 404,
+    "time_ms": 498,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_redeem SQLI",
+    "status": 404,
+    "time_ms": 188,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_redeem NOSQL",
+    "status": 404,
+    "time_ms": 177,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_redeem EMPTY",
+    "status": 404,
+    "time_ms": 153,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_redeem NULL",
+    "status": 404,
+    "time_ms": 162,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_redeem UNION",
+    "status": 404,
+    "time_ms": 161,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_json CLEAN",
+    "status": 404,
+    "time_ms": 223,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_json SQLI",
+    "status": 404,
+    "time_ms": 162,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_json NOSQL",
+    "status": 404,
+    "time_ms": 171,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_status CLEAN",
+    "status": 404,
+    "time_ms": 186,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_status SQLI",
+    "status": 404,
+    "time_ms": 195,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_activate CLEAN",
+    "status": 404,
+    "time_ms": 159,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "key_activate SQLI",
+    "status": 404,
+    "time_ms": 148,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "valuation CLEAN",
+    "status": 200,
+    "time_ms": 496,
+    "len": 26,
+    "body": "{\"code\":0,\"msg\":\"\u5546\u54c1\u4e0d\u5b58\u5728#1\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "valuation SQLI",
+    "status": 200,
+    "time_ms": 175,
+    "len": 26,
+    "body": "{\"code\":0,\"msg\":\"\u5546\u54c1\u4e0d\u5b58\u5728#1\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "valuation NOSQL",
+    "status": 200,
+    "time_ms": 184,
+    "len": 26,
+    "body": "{\"code\":0,\"msg\":\"\u5546\u54c1\u4e0d\u5b58\u5728#1\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "stock CLEAN",
+    "status": 200,
+    "time_ms": 215,
+    "len": 1684,
+    "body": "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n  <title>404 Not Found</title>\n  <style>\n    body {\n      background-color:#fffaf5;background-size:100% 100%;background-attachment:fixed;background-image:radial-gradient(ellipse 55% 75% at -12% 8%, rgba(255,122,26,.22), transparent 58%),radial-gradient(ellipse 50% 72% at 112% 18%, rgba(255,176,0,.18), transparent 62%),linear-gradient(115deg, rgba(255,122,26,.10) 0%, transparent 22%),linear-gradient(245deg, rgba(240,75,0,.09) 0%, transparent 24%),linear-gradient(180deg, #fffdf9 0%, #ffffff 48%, #fff8f0 100%);\n      font-family: 'Montserrat', sans-serif;\n    }\n    .container {\n      position: absolute;\n      -webkit-transform: translate(-50%, -50%);\n      transform: ",
+    "ct": "text/html; charset=UTF-8"
+  },
+  {
+    "name": "stock SQLI",
+    "status": 200,
+    "time_ms": 168,
+    "len": 1684,
+    "body": "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n  <title>404 Not Found</title>\n  <style>\n    body {\n      background-color:#fffaf5;background-size:100% 100%;background-attachment:fixed;background-image:radial-gradient(ellipse 55% 75% at -12% 8%, rgba(255,122,26,.22), transparent 58%),radial-gradient(ellipse 50% 72% at 112% 18%, rgba(255,176,0,.18), transparent 62%),linear-gradient(115deg, rgba(255,122,26,.10) 0%, transparent 22%),linear-gradient(245deg, rgba(240,75,0,.09) 0%, transparent 24%),linear-gradient(180deg, #fffdf9 0%, #ffffff 48%, #fff8f0 100%);\n      font-family: 'Montserrat', sans-serif;\n    }\n    .container {\n      position: absolute;\n      -webkit-transform: translate(-50%, -50%);\n      transform: ",
+    "ct": "text/html; charset=UTF-8"
+  },
+  {
+    "name": "pay CLEAN",
+    "status": 200,
+    "time_ms": 184,
+    "len": 229,
+    "body": "{\"code\":200,\"msg\":\"success\",\"data\":[{\"id\":2,\"name\":\"\u652f\u4ed8\u5b9d / Alipay\",\"icon\":\"/assets/user/images/cash/alipay.png\",\"handle\":\"Epay\",\"disabled\":true},{\"id\":3,\"name\":\"USDT\",\"icon\":\"/assets/common/images/usdt.png\",\"handle\":\"Bep20USDT\"}]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "pay SQLI",
+    "status": 200,
+    "time_ms": 159,
+    "len": 96,
+    "body": "{\"code\":0,\"msg\":\"The current session is not secure. Please refresh the web page and try again.\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "commodity CLEAN",
+    "status": 200,
+    "time_ms": 236,
+    "len": 1367,
+    "body": "{\"code\":200,\"msg\":\"success\",\"data\":[{\"id\":3,\"name\":\"New Method 02.05.2026 ChatGPT Pro x5 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-100-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"77\",\"user_price\":\"77\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":192,\"shared_id\":null,\"order_sold\":145,\"category\":{\"id\":3,\"name\":\"ChatGPT\",\"icon\":\"fa-duotone fa-comments\"},\"best_wholesale_price\":\"77\",\"stock_state\":4},{\"id\":4,\"name\":\"New Method 02.05.2026 ChatGPT Pro x20 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-200-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"188\",\"user_price\":\"188\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":84,\"shared_id\":null,\"order_sold\":80,\"category",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "commodity SQLI",
+    "status": 200,
+    "time_ms": 245,
+    "len": 1367,
+    "body": "{\"code\":200,\"msg\":\"success\",\"data\":[{\"id\":3,\"name\":\"New Method 02.05.2026 ChatGPT Pro x5 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-100-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"77\",\"user_price\":\"77\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":192,\"shared_id\":null,\"order_sold\":145,\"category\":{\"id\":3,\"name\":\"ChatGPT\",\"icon\":\"fa-duotone fa-comments\"},\"best_wholesale_price\":\"77\",\"stock_state\":4},{\"id\":4,\"name\":\"New Method 02.05.2026 ChatGPT Pro x20 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-200-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"188\",\"user_price\":\"188\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":84,\"shared_id\":null,\"order_sold\":80,\"category",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "commodity UNION",
+    "status": 200,
+    "time_ms": 261,
+    "len": 1367,
+    "body": "{\"code\":200,\"msg\":\"success\",\"data\":[{\"id\":3,\"name\":\"New Method 02.05.2026 ChatGPT Pro x5 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-100-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"77\",\"user_price\":\"77\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":192,\"shared_id\":null,\"order_sold\":145,\"category\":{\"id\":3,\"name\":\"ChatGPT\",\"icon\":\"fa-duotone fa-comments\"},\"best_wholesale_price\":\"77\",\"stock_state\":4},{\"id\":4,\"name\":\"New Method 02.05.2026 ChatGPT Pro x20 \u6708\u5361\u76f4\u5145 - \u5168\u671f\u4fdd\u4fee\",\"cover\":\"/assets/common/images/products/chatgpt-new-method-200-pro.png?v=4\",\"status\":1,\"delivery_way\":0,\"price\":\"188\",\"user_price\":\"188\",\"hide\":0,\"owner\":null,\"inventory_hidden\":0,\"recommend\":1,\"category_id\":3,\"stock\":84,\"shared_id\":null,\"order_sold\":80,\"category",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "query CLEAN",
+    "status": 200,
+    "time_ms": 203,
+    "len": 41,
+    "body": "{\"code\":200,\"data\":{\"list\":[],\"total\":0}}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "query SQLI",
+    "status": 200,
+    "time_ms": 160,
+    "len": 41,
+    "body": "{\"code\":200,\"data\":{\"list\":[],\"total\":0}}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "login CLEAN",
+    "status": 200,
+    "time_ms": 158,
+    "len": 24,
+    "body": "{\"code\":0,\"msg\":\"\u9a8c\u8bc1\u7801\u9519\u8bef\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "login SQLI",
+    "status": 200,
+    "time_ms": 167,
+    "len": 24,
+    "body": "{\"code\":0,\"msg\":\"\u9a8c\u8bc1\u7801\u9519\u8bef\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "login NOSQL",
+    "status": 200,
+    "time_ms": 172,
+    "len": 24,
+    "body": "{\"code\":0,\"msg\":\"\u9a8c\u8bc1\u7801\u9519\u8bef\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "redeem ARRAY",
+    "status": 404,
+    "time_ms": 174,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "redeem INT",
+    "status": 404,
+    "time_ms": 157,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "redeem BOOL",
+    "status": 404,
+    "time_ms": 165,
+    "len": 42,
+    "body": "{\"code\":404,\"msg\":\"Invalid CDK\",\"data\":[]}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "redeem GET",
+    "status": 200,
+    "time_ms": 155,
+    "len": 96,
+    "body": "{\"code\":0,\"msg\":\"The current session is not secure. Please refresh the web page and try again.\"}",
+    "ct": "application/json;charset=utf-8"
+  },
+  {
+    "name": "status GET",
+    "status": 200,
+    "time_ms": 159,
+    "len": 96,
+    "body": "{\"code\":0,\"msg\":\"The current session is not secure. Please refresh the web page and try again.\"}",
+    "ct": "application/json;charset=utf-8"
+  }
+]

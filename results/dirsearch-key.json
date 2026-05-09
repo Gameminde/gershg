@@ -1,0 +1,79 @@
+# Dirsearch started at 2026-05-09 20:34:28 as: .tools/dirsearch/dirsearch.py -u https://key.aigun.online/ -e php,html,json,js,txt,bak,sql,env,yml,xml,conf,log -t 5 --random-agent -H X-Intigriti-Research: Shadowdown --exclude-status=404,429 -o aigun-inject-results/dirsearch-key.json
+
+403    4KB https://key.aigun.online/.wp-config.php.swp  (30ms)
+
+200   14KB https://key.aigun.online/index.php  (513ms)
+
+200   31KB https://key.aigun.online/robots.txt  (124ms)
+
+403    4KB https://key.aigun.online/wp-config.php  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php-bak  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.0  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.1  (32ms)
+
+403    4KB https://key.aigun.online/wp-config.php.2  (33ms)
+
+403    4KB https://key.aigun.online/wp-config.php.3  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.4  (31ms)
+
+403    4KB https://key.aigun.online/wp-config.php.5  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.6  (32ms)
+
+403    4KB https://key.aigun.online/wp-config.php.7  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.8  (35ms)
+
+403    4KB https://key.aigun.online/wp-config.php.backup  (34ms)
+
+403    4KB https://key.aigun.online/wp-config.php.9  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.bak  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.bak1  (33ms)
+
+403    4KB https://key.aigun.online/wp-config.php.cust  (28ms)
+
+403    4KB https://key.aigun.online/wp-config.php.bk  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.dist  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.disabled  (32ms)
+
+403    4KB https://key.aigun.online/wp-config.php.old  (28ms)
+
+403    4KB https://key.aigun.online/wp-config.php.new  (28ms)
+
+403    4KB https://key.aigun.online/wp-config.php.inc  (33ms)
+
+403    4KB https://key.aigun.online/wp-config.php.orig  (28ms)
+
+403    4KB https://key.aigun.online/wp-config.php.original  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.swo  (28ms)
+
+403    4KB https://key.aigun.online/wp-config.php.save  (30ms)
+
+403    4KB https://key.aigun.online/wp-config.php.swn  (34ms)
+
+403    4KB https://key.aigun.online/wp-config.php.swp  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.txt  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php.zip  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php_1  (29ms)
+
+403    4KB https://key.aigun.online/wp-config.php_  (31ms)
+
+403    4KB https://key.aigun.online/wp-config.php_bak  (47ms)
+
+403    4KB https://key.aigun.online/wp-config.php_new  (46ms)
+
+403    4KB https://key.aigun.online/wp-config.php~  (33ms)
+
+403    4KB https://key.aigun.online/wp-config.php_Old  (34ms)

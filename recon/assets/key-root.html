@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aigun Activation Center</title>
+    <link rel="icon" href="/assets/common/images/og-logo.svg">
+    <style>
+        :root {
+            color-scheme: light;
+            --text: #1f2937;
+            --muted: #64748b;
+            --line: rgb(226 232 240 / 78%);
+            --orange: #ff7a1a;
+            --orange-deep: #f04b00;
+            --green: #10b981;
+            --blue: #38bdf8;
+            --shadow: 0 24px 70px rgb(15 23 42 / 10%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #fffaf5;
+            background-image:
+                radial-gradient(ellipse 55% 75% at -12% 8%, rgba(255, 122, 26, .24), transparent 58%),
+                radial-gradient(ellipse 50% 72% at 112% 16%, rgba(255, 176, 0, .20), transparent 62%),
+                linear-gradient(115deg, rgba(255, 122, 26, .10) 0%, transparent 22%),
+                linear-gradient(245deg, rgba(240, 75, 0, .09) 0%, transparent 24%),
+                linear-gradient(180deg, #fffdf9 0%, #fff 48%, #fff8f0 100%);
+            background-attachment: fixed;
+        }
+
+        .shell {
+            width: min(760px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 38px 0 34px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .logo {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffb000, #ff7a1a 52%, #f04b00);
+            color: #fff;
+            font-weight: 900;
+            letter-spacing: 0;
+            box-shadow: 0 14px 30px rgb(255 122 26 / 28%);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 31px;
+            line-height: 1.1;
+            letter-spacing: 0;
+        }
+
+        .lang {
+            color: #2563eb;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .intro {
+            margin: 0 0 20px;
+            color: var(--muted);
+        }
+
+        .panel {
+            margin-top: 18px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgb(255 255 255 / 88%);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .panel + .panel {
+            margin-top: 22px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-weight: 800;
+        }
+
+        .input {
+            width: 100%;
+            height: 54px;
+            padding: 0 16px;
+            border: 1px solid #dbe3ef;
+            border-radius: 12px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+            font: 800 14px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: .06em;
+            transition: border-color .16s ease, box-shadow .16s ease;
+        }
+
+        .input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgb(255 122 26 / 14%);
+        }
+
+        .button {
+            display: inline-flex;
+            width: 100%;
+            height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            color: #fff;
+            cursor: pointer;
+            font-weight: 900;
+            box-shadow: 0 14px 28px rgb(255 122 26 / 24%);
+        }
+
+        .button.secondary {
+            background: linear-gradient(135deg, #38bdf8, var(--green));
+            box-shadow: 0 14px 28px rgb(16 185 129 / 20%);
+        }
+
+        .button:disabled {
+            cursor: wait;
+            opacity: .82;
+        }
+
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgb(255 255 255 / 45%);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .75s linear infinite;
+        }
+
+        .loading .spinner {
+            display: inline-block;
+        }
+
+        .batch {
+            display: block;
+            margin: 16px auto 0;
+            border: 0;
+            background: transparent;
+            color: var(--orange-deep);
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        .batch-box {
+            display: none;
+            margin-top: 12px;
+        }
+
+        textarea.input {
+            height: 132px;
+            padding: 14px 16px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .notice {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgb(255 122 26 / 36%);
+            background: rgb(255 247 237 / 80%);
+        }
+
+        .notice h2,
+        .lookup-title {
+            margin: 0 0 4px;
+            font-size: 16px;
+            letter-spacing: 0;
+        }
+
+        .notice p {
+            margin: 0;
+            color: #9a3412;
+            font-weight: 700;
+        }
+
+        .risk {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgb(251 146 60 / 48%);
+            background: rgb(255 247 237 / 68%);
+        }
+
+        .risk ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+            color: #7c2d12;
+        }
+
+        .alipay-warning {
+            margin: 0 0 20px;
+            padding: 22px;
+            border: 2px solid #dc2626;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #fee2e2 0%, #fff1f2 100%);
+            color: #7f1d1d;
+            box-shadow: 0 22px 55px rgb(220 38 38 / 20%);
+        }
+
+        .alipay-warning h2 {
+            margin: 0 0 12px;
+            color: #991b1b;
+            font-size: 22px;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .alipay-warning p {
+            margin: 10px 0 0;
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1.55;
+        }
+
+        .alipay-warning strong {
+            color: #b91c1c;
+        }
+
+        .lookup-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .error {
+            display: none;
+            margin: 12px 0 0;
+            color: #ef4444;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .connection-error {
+            display: none;
+            margin: 14px 0 0;
+            padding: 12px 14px;
+            border: 1px solid rgb(239 68 68 / 28%);
+            border-radius: 12px;
+            background: rgb(254 242 242 / 86%);
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .status-box,
+        .json-step,
+        .queue-step {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgb(148 163 184 / 28%);
+            background: rgb(248 250 252 / 84%);
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.6;
+        }
+
+        .status-box.active,
+        .json-step.active,
+        .queue-step.active {
+            display: block;
+        }
+
+        .status-box.warning {
+            border-color: rgb(249 115 22 / 34%);
+            background: rgb(255 247 237 / 88%);
+            color: #c2410c;
+        }
+
+        .status-box.danger {
+            border-color: rgb(239 68 68 / 30%);
+            background: rgb(254 242 242 / 88%);
+            color: #b91c1c;
+        }
+
+        .status-box.success,
+        .queue-step.success {
+            border-color: rgb(16 185 129 / 32%);
+            background: rgb(236 253 245 / 88%);
+            color: #047857;
+        }
+
+        .json-step textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            word-break: break-all;
+        }
+
+        .queue-number {
+            position: relative;
+            display: inline-flex;
+            min-width: 138px;
+            height: 68px;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0 8px;
+            padding: 0 22px;
+            border: 2px solid rgb(249 115 22 / 34%);
+            border-radius: 18px;
+            background: rgb(255 247 237 / 72%);
+            color: #f97316;
+            font-size: 42px;
+            font-weight: 1000;
+            line-height: 1;
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 82%), 0 14px 28px rgb(249 115 22 / 14%);
+            animation: queuePulse 1.5s ease-in-out infinite;
+        }
+
+        .queue-step.success .queue-number {
+            min-width: 150px;
+            border-color: rgb(16 185 129 / 40%);
+            background: rgb(236 253 245 / 86%);
+            color: #047857;
+            box-shadow: inset 0 0 0 1px rgb(255 255 255 / 82%), 0 14px 28px rgb(16 185 129 / 12%);
+        }
+
+        .queue-note {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        footer {
+            margin-top: 28px;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes queuePulse {
+            0%,
+            100% {
+                box-shadow: inset 0 0 0 1px rgb(255 255 255 / 82%), 0 14px 28px rgb(249 115 22 / 12%), 0 0 0 0 rgb(255 122 26 / 28%);
+            }
+
+            50% {
+                box-shadow: inset 0 0 0 1px rgb(255 255 255 / 82%), 0 16px 32px rgb(249 115 22 / 18%), 0 0 0 8px rgb(255 122 26 / 0%);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .shell {
+                width: min(100% - 24px, 760px);
+                padding-top: 24px;
+            }
+
+            .panel {
+                padding: 18px;
+                border-radius: 14px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo" aria-hidden="true">AG</div>
+            <h1>Activation Center</h1>
+        </div>
+        <a class="lang" href="#" aria-label="Switch language">CN 中文</a>
+    </header>
+
+    <p class="intro">Paste your CDK activation code to start activation. No login needed, one code one use.</p>
+
+    <section class="alipay-warning" role="alert" aria-live="assertive">
+        <h2>Important Alipay Notice / 支付宝重要提示</h2>
+        <p><strong>If your account was not activated, do not rush to file an Alipay complaint.</strong> Please request a refund through the owner on Telegram: @ogchong.</p>
+        <p>If you file an Alipay complaint, the refund process may take 5 to 15 days and create repeated problems for both you and us. If you contact the admin on Telegram, we can usually resolve the issue with you within a few hours.</p>
+        <p><strong>如果您的账号没有激活，请不要急着发起支付宝投诉。</strong> 请通过 Telegram 联系店主 @ogchong 申请退款。</p>
+        <p>如果您发起支付宝投诉，退款处理时间可能需要 5 到 15 天，并且会给您和我们都带来反复的问题。如果您通过 Telegram 联系管理员，我们通常可以在几个小时内协助您解决。</p>
+    </section>
+
+    <section class="panel">
+        <form data-activation-form>
+            <label class="label" for="redeem-code">Activation code</label>
+            <input class="input" id="redeem-code" name="code" maxlength="32" autocomplete="off" placeholder="CDK-XXXXXXXXXXXX or 16-character code">
+            <button class="button" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Activate</span>
+            </button>
+            <div class="error" role="alert">Invalid token</div>
+            <div class="connection-error" role="alert">Please check your internet connection.</div>
+        </form>
+
+        <div class="status-box" id="activation-status" role="status"></div>
+
+        <div class="json-step" id="json-step">
+            <label class="label" for="json-payload">ChatGPT JSON payload</label>
+            <p class="small">Paste the JSON payload from <a href="https://chatgpt.com/api/auth/session" target="_blank" rel="noopener noreferrer">https://chatgpt.com/api/auth/session</a></p>
+            <textarea class="input" id="json-payload" autocomplete="off" spellcheck="false" maxlength="20000" placeholder="Paste any non-empty payload text here"></textarea>
+            <button class="button secondary" type="button" id="json-submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Submit JSON</span>
+            </button>
+            <div class="error" id="json-error" role="alert">Invalid JSON payload</div>
+        </div>
+
+        <div class="queue-step" id="queue-step" role="status">
+            <div>Activation queue position</div>
+            <div class="queue-number" id="queue-position">#2023</div>
+            <div id="queue-message">Waiting for your activation turn.</div>
+            <p class="queue-note" id="queue-note">当前排队位置会自动更新。</p>
+        </div>
+
+        <button class="batch" type="button" id="batch-toggle">+ Batch activate (up to 20)</button>
+        <div class="batch-box" id="batch-box">
+            <textarea class="input" id="batch-codes" placeholder="One code per line, up to 20"></textarea>
+        </div>
+
+        <div class="notice">
+            <h2>Full Subscription-Term Warranty</h2>
+            <p>For activation codes purchased with full subscription-term warranty.</p>
+            <p>全订阅期保修，仅适用于标注全期保修的激活码。</p>
+        </div>
+
+        <div class="risk">
+            <h2>Warning Risk Notice</h2>
+            <ul>
+                <li>This is an independent account. Log in and change the password IMMEDIATELY</li>
+                <li>Please follow the instructions carefully to keep the account stable</li>
+                <li>请按页面说明操作，以保持账号稳定</li>
+                <li>Recommended for same-day use; export important chats in time</li>
+                <li>Full warranty applies during the subscription term: if activation fails, request a refund or replacement subscription</li>
+                <li>订阅有效期内提供全期保修：如激活失败，可申请退款或补发新的订阅</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="lookup-head">
+            <h2 class="lookup-title">Forgot your activation?</h2>
+        </div>
+        <p class="small">Accidentally closed the page after activation? Enter the original code here to look it up.</p>
+
+        <form data-activation-form>
+            <label class="label" for="lookup-code" style="margin-top: 18px;">Previously activated code</label>
+            <input class="input" id="lookup-code" name="lookup" maxlength="32" autocomplete="off" placeholder="CDK-XXXXXXXXXXXX or 16-character code">
+            <button class="button secondary" type="submit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Look up</span>
+            </button>
+            <div class="error" role="alert">Invalid token</div>
+            <div class="connection-error" role="alert">Please check your internet connection.</div>
+        </form>
+
+        <p class="small" style="margin-bottom: 0;">Only codes that have already been activated can be looked up. Unused codes should use the activation form above.</p>
+    </section>
+
+    <footer>Aigun · Activation Center</footer>
+</main>
+
+<script>
+    let queueTimer = null;
+
+    function normalizedCode(value) {
+        return String(value || '').replace(/[\s-]/g, '').trim().toUpperCase();
+    }
+
+    function showStatus(type, english, chinese) {
+        const box = document.getElementById('activation-status');
+        if (!box) {
+            return;
+        }
+        box.className = 'status-box active ' + (type || '');
+        box.textContent = '';
+        [english, chinese].filter(Boolean).forEach(function (line) {
+            const div = document.createElement('div');
+            div.textContent = line;
+            box.appendChild(div);
+        });
+    }
+
+    function hideStatus() {
+        const box = document.getElementById('activation-status');
+        if (box) {
+            box.className = 'status-box';
+            box.textContent = '';
+        }
+    }
+
+    function activationData(payload) {
+        if (!payload || typeof payload !== 'object') {
+            return null;
+        }
+        return payload.data || payload;
+    }
+
+    function showJsonStep(data) {
+        const jsonStep = document.getElementById('json-step');
+        const textarea = document.getElementById('json-payload');
+        const submit = document.getElementById('json-submit');
+        const error = document.getElementById('json-error');
+        if (!jsonStep || !textarea || !submit) {
+            return;
+        }
+
+        jsonStep.classList.add('active');
+        jsonStep.dataset.prefix = data.json_prefix || '{"WARNING_BANNER":"!!!!!!!!!!!!!!!!!!!!';
+        jsonStep.dataset.activationCode = data.activation_code || '';
+        jsonStep.dataset.activationInvalidated = '0';
+        jsonStep.dataset.queuePosition = String(data.queue_position || 2023);
+        jsonStep.dataset.queueStatus = data.queue_status || 'waiting';
+        textarea.value = '';
+        textarea.focus();
+        submit.classList.remove('loading');
+        submit.disabled = false;
+        if (error) {
+            error.style.display = 'none';
+        }
+    }
+
+    function startQueue(data) {
+        const queue = document.getElementById('queue-step');
+        const positionEl = document.getElementById('queue-position');
+        const messageEl = document.getElementById('queue-message');
+        const noteEl = document.getElementById('queue-note');
+        if (!queue || !positionEl || !messageEl || !noteEl) {
+            return;
+        }
+
+        queue.className = 'queue-step active';
+        window.clearInterval(queueTimer);
+
+        function renderQueue(payload) {
+            const status = payload.status || 'waiting';
+            const position = Number(payload.position || data.queuePosition || 2023);
+
+            if (status === 'success') {
+                queue.className = 'queue-step active success';
+                positionEl.textContent = 'Done';
+                messageEl.innerHTML = (payload.message || 'Activation completed successfully.') + '<br>' + (payload.message_zh || '激活已成功完成。');
+                noteEl.textContent = 'You can now use your activation.';
+                invalidateActivatedCode(data);
+                window.clearInterval(queueTimer);
+                return;
+            }
+
+            if (status === 'finalizing') {
+                positionEl.textContent = '#1';
+                messageEl.innerHTML = (payload.message || 'Your activation is being finalized. Please wait a few more minutes.') + '<br>' + (payload.message_zh || '正在完成激活，请再等待几分钟。');
+                noteEl.textContent = 'Do not close this page until the success message appears.';
+                return;
+            }
+
+            positionEl.textContent = '#' + position;
+            messageEl.innerHTML = (payload.message || 'Waiting for your activation turn.') + '<br>' + (payload.message_zh || '正在等待激活队列。');
+            noteEl.textContent = 'The shared queue updates automatically.';
+        }
+
+        function pollQueue() {
+            fetch('/api/status', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: new URLSearchParams({code: data.activationCode || ''})
+            })
+                .then(function (response) {
+                    return response.json().catch(function () {
+                        return null;
+                    }).then(function (payload) {
+                        return {ok: response.ok, payload: payload};
+                    });
+                })
+                .then(function (result) {
+                    const payload = activationData(result.payload);
+                    if (!result.ok || !payload) {
+                        window.clearInterval(queueTimer);
+                        showStatus('danger', 'Invalid CDK.', 'CDK 无效。');
+                        return;
+                    }
+                    renderQueue(payload);
+                })
+                .catch(function () {
+                    messageEl.innerHTML = 'Checking activation status.<br>正在检查激活状态。';
+                });
+        }
+
+        renderQueue({status: data.queueStatus || 'waiting', position: data.queuePosition || 2023});
+        pollQueue();
+        queueTimer = window.setInterval(pollQueue, 10000);
+    }
+
+    function invalidateActivatedCode(data) {
+        const code = data.activationCode || data.activation_code || '';
+        if (!code || data.activationInvalidated === '1') {
+            return;
+        }
+        data.activationInvalidated = '1';
+        fetch('/api/activate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({code: code}),
+            keepalive: true
+        }).catch(function () {
+            data.activationInvalidated = '0';
+        });
+    }
+
+    document.querySelectorAll('[data-activation-form]').forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const input = form.querySelector('input, textarea');
+            const button = form.querySelector('button[type="submit"]');
+            const code = normalizedCode(input.value);
+
+            const error = form.querySelector('.error');
+            const connectionError = form.querySelector('.connection-error');
+            if (error) {
+                error.style.display = 'none';
+            }
+            if (connectionError) {
+                connectionError.style.display = 'none';
+            }
+            hideStatus();
+            document.getElementById('json-step')?.classList.remove('active');
+            document.getElementById('queue-step')?.classList.remove('active', 'success');
+            window.clearInterval(queueTimer);
+
+            if (code.length !== 16) {
+                input.focus();
+                input.style.borderColor = '#f97316';
+                if (error) {
+                    error.style.display = 'block';
+                }
+                return;
+            }
+
+            button.classList.add('loading');
+            button.disabled = true;
+            input.readOnly = true;
+
+            const connectionTimer = window.setTimeout(function () {
+                if (connectionError) {
+                    connectionError.style.display = 'block';
+                }
+            }, 30000);
+
+            fetch('/api/redeem', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: new URLSearchParams({code: code})
+            })
+                .then(function (response) {
+                    return response.json().catch(function () {
+                        return null;
+                    }).then(function (payload) {
+                        return {ok: response.ok, payload: payload};
+                    });
+                })
+                .then(function (result) {
+                    const data = activationData(result.payload);
+                    if (!result.ok || !data) {
+                        showStatus('danger', 'Invalid CDK.', 'CDK 无效。');
+                        input.readOnly = false;
+                        return;
+                    }
+
+                    if (data.status === 'legacy') {
+                        showStatus('warning', data.message || 'CDK is broken. Please request a refund.', data.message_zh || 'CDK 已损坏，请申请退款。');
+                        input.readOnly = false;
+                        return;
+                    }
+
+                    if (data.status === 'valid') {
+                        data.activation_code = code;
+                        showStatus('success', 'CDK accepted. Continue with the JSON payload.', 'CDK 已通过验证，请继续提交 JSON 数据。');
+                        showJsonStep(data);
+                        return;
+                    }
+
+                    if (data.status === 'queued') {
+                        showStatus('success', 'JSON payload already submitted. Returning to the activation queue.', 'JSON 数据已提交，正在返回激活队列。');
+                        startQueue({
+                            activationCode: code,
+                            queuePosition: data.queue_position || 2023,
+                            queueStatus: data.queue_status || 'waiting',
+                            activationInvalidated: '0'
+                        });
+                        return;
+                    }
+
+                    showStatus('danger', 'Invalid CDK.', 'CDK 无效。');
+                    input.readOnly = false;
+                })
+                .catch(function () {
+                    if (connectionError) {
+                        connectionError.style.display = 'block';
+                    }
+                    input.readOnly = false;
+                })
+                .finally(function () {
+                    window.clearTimeout(connectionTimer);
+                    button.classList.remove('loading');
+                    button.disabled = false;
+                });
+        });
+    });
+
+    document.getElementById('json-submit').addEventListener('click', function () {
+        const jsonStep = document.getElementById('json-step');
+        const textarea = document.getElementById('json-payload');
+        const error = document.getElementById('json-error');
+        const button = this;
+        const payload = String(textarea.value || '').trim();
+        if (error) {
+            error.style.display = 'none';
+        }
+
+        if (payload.length === 0) {
+            if (error) {
+                error.textContent = 'Payload cannot be empty';
+                error.style.display = 'block';
+            }
+            textarea.focus();
+            return;
+        }
+
+        button.classList.add('loading');
+        button.disabled = true;
+        textarea.readOnly = true;
+
+        fetch('/api/json', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({
+                code: jsonStep.dataset.activationCode || '',
+                payload: payload
+            })
+        })
+            .then(function (response) {
+                return response.json().catch(function () {
+                    return null;
+                }).then(function (body) {
+                    return {ok: response.ok, body: body};
+                });
+            })
+            .then(function (result) {
+                if (!result.ok) {
+                    throw new Error('Invalid JSON payload');
+                }
+                const data = activationData(result.body) || {};
+                jsonStep.dataset.queuePosition = String(data.queue_position || jsonStep.dataset.queuePosition || 2023);
+                jsonStep.dataset.queueStatus = data.queue_status || jsonStep.dataset.queueStatus || 'waiting';
+                window.setTimeout(function () {
+                    document.getElementById('queue-step').classList.add('active');
+                    startQueue(jsonStep.dataset);
+                }, 900);
+            })
+            .catch(function () {
+                textarea.readOnly = false;
+                if (error) {
+                    error.textContent = 'Payload cannot be empty';
+                    error.style.display = 'block';
+                }
+            })
+            .finally(function () {
+                button.classList.remove('loading');
+                button.disabled = false;
+            });
+    });
+
+    document.getElementById('batch-toggle').addEventListener('click', function () {
+        const box = document.getElementById('batch-box');
+        box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.getElementById('batch-codes').addEventListener('input', function () {
+        const lines = this.value.split(/\r?\n/).slice(0, 20);
+        this.value = lines.join('\n');
+    });
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"96fc2aabbc53455c9ba1443a8709ccfd","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

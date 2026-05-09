@@ -1,0 +1,5 @@
+Aigun Injection Scan — 20260509_194411
+============================================================
+Total probes sent: ~0 hits logged
+Unique categories: set()
+
